@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-4">
+
+<h2>Edit Transaction</h2>
+
+<form th:action="@{/transactions/edit}" method="post">
+    <input type="hidden" name="id" th:value="${transaction.id}"/>
+
+    <input class="form-control mb-2" name="amount" th:value="${transaction.amount}"/>
+    <input class="form-control mb-2" name="currency" th:value="${transaction.currency}"/>
+    <input class="form-control mb-2" name="status" th:value="${transaction.status}"/>
+
+    <button class="btn btn-success" type="submit">Update</button>
+</form>
+
+</body>
+</html>
